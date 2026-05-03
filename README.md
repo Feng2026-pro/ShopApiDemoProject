@@ -25,14 +25,14 @@ python -m pip install -r requirements.txt
 
 ## 数据库配置
 
-通过环境变量 `DEMO_DATABASE_URL` 配置连接串（默认）：
+通过环境变量 `DEMO_DATABASE_URL` 配置连接串（默认与 `db.py` 中 `DEFAULT_DB_URL` 一致）：
 
-`mysql+pymysql://root:root@127.0.0.1:3306/demo_api?charset=utf8mb4`
+`mysql+pymysql://root:123456@localhost:3306/demo_project?charset=utf8mb4`
 
 PowerShell 示例：
 
 ```bash
-$env:DEMO_DATABASE_URL="mysql+pymysql://root:root@127.0.0.1:3306/demo_api?charset=utf8mb4"
+$env:DEMO_DATABASE_URL="mysql+pymysql://root:123456@localhost:3306/demo_project?charset=utf8mb4"
 ```
 
 说明：
