@@ -1,5 +1,6 @@
 const TOKEN_KEY = "demo_token";
 const USER_KEY = "demo_user_id";
+const BASE_URL = "http://127.0.0.1:11011";
 
 export function saveAuth(data) {
   sessionStorage.setItem(TOKEN_KEY, data.token);
@@ -29,7 +30,8 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const url = path.startsWith("http") ? path : `${BASE_URL}${path}`;
+  const res = await fetch(url, { ...options, headers });
   const body = await res.json();
   if (body.code !== 200) {
     const err = new Error(body.msg || "请求失败");

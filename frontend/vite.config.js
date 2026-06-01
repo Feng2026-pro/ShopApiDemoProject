@@ -8,6 +8,10 @@ export default defineConfig({
     proxy: {
       "/api": "http://127.0.0.1:11011",
       "/auth": "http://127.0.0.1:11011"
-    }
+    },
+    preTransformRequests: false
+  },
+  optimizeDeps: {
+    include: ["react", "react-dom", "antd", "@ant-design/icons"]
   }
 });

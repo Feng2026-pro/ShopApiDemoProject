@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "plan_id": "raina-api-baseline",
+    "runner": "jmeter",
+    "version": "1.1",
+    "created_at": "2026-06-01",
+    "target_type": "baseline"
+  },
+  "sla": {
+    "response_time": {
+      "p95": 200,
+      "p99": 500,
+      "unit": "ms"
+    },
+    "error_rate": {
+      "max": 1,
+      "unit": "percent"
+    }
+  },
+  "load": {
+    "concurrent_users": 50,
+    "duration_minutes": 3,
+    "ramp_up_seconds": 30
+  },
+  "scope": {
+    "business_links": [
+      {
+        "name": "下单链路",
+        "priority": "P0",
+        "apis": ["/api/v1/orders/place"]
+      }
+    ],
+    "all_apis": [
+      {"method": "POST", "path": "/auth/login", "module": "认证"},
+      {"method": "POST", "path": "/api/v1/orders/place", "module": "订单"}
+    ]
+  },
+  "acceptance_criteria": {
+    "pass": [
+      "下单链路接口 P95 ≤ 200ms",
+      "下单链路接口 P99 ≤ 500ms",
+      "整体错误率 ≤ 1%"
+    ],
+    "fail": [
+      "下单链路接口 P95 > 200ms",
+      "下单链路接口 P99 > 500ms",
+      "整体错误率 > 1%"
+    ]
+  },
+  "defaults": {
+    "think_time_min_ms": 1000,
+    "think_time_max_ms": 3000,
+    "connection_pool_enabled": true,
+    "sample_interval_ms": 1000
+  },
+  "risks": [
+    {
+      "description": "测试数据不足",
+      "impact": "影响测试真实性",
+      "suggestion": "提前准备充足测试数据"
+    },
+    {
+      "description": "环境差异",
+      "impact": "线上线下环境不一致",
+      "suggestion": "尽量保持测试环境与生产环境一致"
+    },
+    {
+      "description": "网络波动",
+      "impact": "影响响应时间准确性",
+      "suggestion": "在稳定网络环境下执行"
+    }
+  ]
+}

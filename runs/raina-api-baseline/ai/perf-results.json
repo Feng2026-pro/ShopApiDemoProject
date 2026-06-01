@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "plan_id": "raina-api-baseline",
+    "tool": "jmeter",
+    "version": "5.6.3",
+    "test_date": "2026-06-01",
+    "test_type": "baseline",
+    "duration_seconds": 180,
+    "concurrent_users": 50
+  },
+  "overall": {
+    "total_samples": 2715,
+    "total_errors": 0,
+    "error_rate_pct": 0.0,
+    "avg_response_time_ms": 9.68,
+    "p90_ms": 16.0,
+    "p95_ms": 19.0,
+    "p99_ms": 30.0,
+    "min_response_time_ms": 2.0,
+    "max_response_time_ms": 192.0,
+    "throughput_rps": 15.36,
+    "received_kbps": 7.91,
+    "sent_kbps": 3.80
+  },
+  "endpoints": [
+    {
+      "label": "Login",
+      "path": "/auth/login",
+      "method": "POST",
+      "sample_count": 1370,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "avg_response_time_ms": 6.7,
+      "median_ms": 6.0,
+      "p90_ms": 11.0,
+      "p95_ms": 13.0,
+      "p99_ms": 18.29,
+      "min_ms": 2.0,
+      "max_ms": 172.0,
+      "throughput_rps": 7.75,
+      "sla_p95_target_ms": 200,
+      "sla_p99_target_ms": 500,
+      "sla_error_rate_target_pct": 1,
+      "sla_passed": true
+    },
+    {
+      "label": "Place Order",
+      "path": "/api/v1/orders/place",
+      "method": "POST",
+      "sample_count": 1345,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "avg_response_time_ms": 12.72,
+      "median_ms": 12.0,
+      "p90_ms": 18.0,
+      "p95_ms": 22.0,
+      "p99_ms": 35.0,
+      "min_ms": 6.0,
+      "max_ms": 192.0,
+      "throughput_rps": 7.82,
+      "sla_p95_target_ms": 200,
+      "sla_p99_target_ms": 500,
+      "sla_error_rate_target_pct": 1,
+      "sla_passed": true
+    }
+  ],
+  "sla_summary": {
+    "p95_threshold_ms": 200,
+    "p95_actual_ms": 22,
+    "p95_passed": true,
+    "p99_threshold_ms": 500,
+    "p99_actual_ms": 35,
+    "p99_passed": true,
+    "error_rate_threshold_pct": 1,
+    "error_rate_actual_pct": 0,
+    "error_rate_passed": true,
+    "overall_passed": true
+  },
+  "test_config": {
+    "thread_count": 50,
+    "ramp_up_seconds": 30,
+    "duration_seconds": 180,
+    "think_time_login_ms": 1000,
+    "think_time_order_ms": 2000,
+    "base_url": "http://127.0.0.1:11011"
+  },
+  "top_errors": [],
+  "bottleneck_analysis": {
+    "slowest_endpoint": "Place Order",
+    "slowest_avg_ms": 12.72,
+    "max_latency_ms": 192,
+    "potential_bottleneck": "None - all response times well within SLA"
+  },
+  "recommendations": {
+    "next_run_suggestions": [],
+    "optimization_notes": [
+      "System performs excellently under 50 concurrent users",
+      "Response times are significantly better than SLA targets",
+      "Zero error rate indicates stable system behavior",
+      "Consider increasing load for stress testing to find breaking point"
+    ]
+  }
+}

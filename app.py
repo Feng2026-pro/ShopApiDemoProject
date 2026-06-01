@@ -3,6 +3,7 @@
 import os
 
 from flask import Flask
+from flask_cors import CORS
 
 from routes.auth_routes import register_auth_routes
 from routes.inventory_routes import register_inventory_routes
@@ -23,6 +24,9 @@ from web.auth import require_auth
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "demo-secret"
+
+# CORS configuration
+CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"], supports_credentials=True)
 
 # Services
 user_service = UserService(TOKENS)

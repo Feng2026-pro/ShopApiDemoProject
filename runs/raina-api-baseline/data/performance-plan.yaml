@@ -1,0 +1,101 @@
+meta:
+  plan_id: raina-api-baseline
+  runner: jmeter
+  version: "1.0"
+  created_at: "2026-06-01"
+  target_type: baseline
+  description: Raina API 性能基准测试计划
+
+env:
+  base_url: http://127.0.0.1:11011
+  protocol: http
+  timeout: 30000
+
+sla:
+  response_time:
+    p95: 200
+    p99: 500
+    unit: ms
+  error_rate:
+    max: 1
+    unit: percent
+
+workload:
+  concurrent_users: 50
+  duration_minutes: 3
+  ramp_up_seconds: 30
+  think_time_ms: 1000
+
+auth:
+  type: bearer
+  login_endpoint: /auth/login
+  credentials:
+    username: admin
+    password: admin123
+
+scenarios:
+  - name: baseline-test
+    description: 下单链路基准测试
+    flow:
+      - step: login
+        api: /auth/login
+        method: POST
+        body: '{"username": "${username}", "password": "${password}"}'
+        extract:
+          - name: token
+            json_path: $.data.token
+          - name: userId
+            json_path: $.data.userId
+
+      - step: place_order
+        api: /api/v1/orders/place
+        method: POST
+        headers:
+          Authorization: Bearer ${token}
+        body: '{"items": [{"productId": "${productId}", "quantity": 1}]}'
+        think_time_ms: 2000
+
+data:
+  users:
+    source: inline
+    records:
+      - username: admin
+        password: admin123
+  products:
+    source: inline
+    records:
+      - productId: p1001
+      - productId: p1002
+      - productId: p1003
+
+run:
+  jmeter:
+    non_gui: true
+    jmx_path: runs/raina-api-baseline/jmx/baseline-test.jmx
+    jtl_file: runs/raina-api-baseline/results/baseline-test.jtl
+    html_report_dir: runs/raina-api-baseline/reports/html
+    properties:
+      - jmeter.save.saveservice.output_format=xml
+      - jmeter.save.saveservice.response_data=true
+      - jmeter.save.saveservice.response_data.on_error=true
+
+validation:
+  pass_criteria:
+    - "下单链路接口 P95 ≤ 200ms"
+    - "下单链路接口 P99 ≤ 500ms"
+    - "整体错误率 ≤ 1%"
+  fail_criteria:
+    - "下单链路接口 P95 > 200ms"
+    - "下单链路接口 P99 > 500ms"
+    - "整体错误率 > 1%"
+
+risks:
+  - description: 测试数据不足
+    impact: 影响测试真实性
+    suggestion: 提前准备充足测试数据
+  - description: 环境差异
+    impact: 线上线下环境不一致
+    suggestion: 尽量保持测试环境与生产环境一致
+  - description: 网络波动
+    impact: 影响响应时间准确性
+    suggestion: 在稳定网络环境下执行
