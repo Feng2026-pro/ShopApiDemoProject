@@ -1,0 +1,2 @@
+[32mINFO    [0m test_api:test_api.py:226 请求: PUT http://localhost:11011/api/v1/users/98eb8311-207e-48e7-9a5e-fa59c4652ee5 | headers={'Content-Type': 'application/json', 'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'} | body={'email': 'updated@demo.com'}
+[32mINFO    [0m test_api:test_api.py:242 响应: status=200 | body={"code": 200, "data": {"email": "updated@demo.com", "id": "98eb8311-207e-48e7-9a5e-fa59c4652ee5", "username": "user_to_delete_test"}, "msg": "success"}

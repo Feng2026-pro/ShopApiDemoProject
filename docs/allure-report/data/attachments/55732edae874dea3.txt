@@ -1,0 +1,154 @@
+[32mINFO    [0m root:conftest.py:246 Executing dependency: user_login
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/auth/login
+[32mINFO    [0m root:conftest.py:248   Headers: {}
+[32mINFO    [0m root:conftest.py:249   Body: {'username': 'admin', 'password': 'admin123'}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "token": "359790e6-407f-44d5-a945-197e14a51024",
+    "userId": "1"
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'token': '359790e6-407f-44d5-a945-197e14a51024', 'userId': '1'}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_test_user
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/users
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'username': 'testuser001', 'password': 'pass123', 'email': 'testuser001@demo.com'}
+[32mINFO    [0m root:conftest.py:265 Dependency create_test_user failed (skip_on_fail): 400 Client Error: BAD REQUEST for url: http://localhost:11011/api/v1/users
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_delete_user
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/users
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'username': 'user_to_delete_test', 'password': 'pass123', 'email': 'delete@demo.com'}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "email": "delete@demo.com",
+    "id": "98eb8311-207e-48e7-9a5e-fa59c4652ee5",
+    "username": "user_to_delete_test"
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'deleteUserId': '98eb8311-207e-48e7-9a5e-fa59c4652ee5'}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_test_product
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/products
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'name': 'Test Product 001', 'price': 99.99, 'status': 'ACTIVE'}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "id": "88f85607-ddce-4ae8-8111-4147cffdbe90",
+    "name": "Test Product 001",
+    "price": 99.99,
+    "status": "ACTIVE"
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'productId': '88f85607-ddce-4ae8-8111-4147cffdbe90'}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_delete_product
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/products
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'name': 'Product To Delete', 'price': 50.0, 'status': 'ACTIVE'}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "id": "53cc281d-bb3d-42cd-a3ac-c7d36b87576c",
+    "name": "Product To Delete",
+    "price": 50.0,
+    "status": "ACTIVE"
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'deleteProductId': '53cc281d-bb3d-42cd-a3ac-c7d36b87576c'}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_inventory
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/inventory/inbound
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'productId': '88f85607-ddce-4ae8-8111-4147cffdbe90', 'quantity': 100}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "productId": "88f85607-ddce-4ae8-8111-4147cffdbe90",
+    "reserved": 0,
+    "stock": 100
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_test_order
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/orders/place
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'items': [{'productId': '88f85607-ddce-4ae8-8111-4147cffdbe90', 'quantity': 2}]}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "amount": 199.98,
+    "id": "09e35157-d4f1-4f9e-995c-5817ab10681d",
+    "items": [
+      {
+        "lineAmount": 199.98,
+        "price": 99.99,
+        "productId": "
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'orderId': '09e35157-d4f1-4f9e-995c-5817ab10681d'}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_delete_order
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/orders/place
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'items': [{'productId': '88f85607-ddce-4ae8-8111-4147cffdbe90', 'quantity': 1}]}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "amount": 99.99,
+    "id": "616341ec-7f79-4bef-86bb-0c8013747289",
+    "items": [
+      {
+        "lineAmount": 99.99,
+        "price": 99.99,
+        "productId": "88
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'deleteOrderId': '616341ec-7f79-4bef-86bb-0c8013747289'}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_delete_inventory
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/inventory/inbound
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'productId': '53cc281d-bb3d-42cd-a3ac-c7d36b87576c', 'quantity': 10}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "productId": "53cc281d-bb3d-42cd-a3ac-c7d36b87576c",
+    "reserved": 0,
+    "stock": 10
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {}
+[32mINFO    [0m root:conftest.py:246 Executing dependency: create_prod_for_delete
+[32mINFO    [0m root:conftest.py:247   URL: http://localhost:11011/api/v1/products
+[32mINFO    [0m root:conftest.py:248   Headers: {'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'}
+[32mINFO    [0m root:conftest.py:249   Body: {'name': 'Product For Delete Test', 'price': 100.0, 'status': 'ACTIVE'}
+[32mINFO    [0m root:conftest.py:260   Response status: 200
+[32mINFO    [0m root:conftest.py:261   Response body: {
+  "code": 200,
+  "data": {
+    "id": "9facaf86-5722-471f-9906-953f518849a1",
+    "name": "Product For Delete Test",
+    "price": 100.0,
+    "status": "ACTIVE"
+  },
+  "msg": "success"
+}
+
+[32mINFO    [0m root:conftest.py:278   Extracted outputs: {'prodForDeleteId': '9facaf86-5722-471f-9906-953f518849a1'}
+[32mINFO    [0m root:conftest.py:280 All dependencies completed. Outputs: {'user_login': {'token': '359790e6-407f-44d5-a945-197e14a51024', 'userId': '1'}, 'create_test_user': None, 'create_delete_user': {'deleteUserId': '98eb8311-207e-48e7-9a5e-fa59c4652ee5'}, 'create_test_product': {'productId': '88f85607-ddce-4ae8-8111-4147cffdbe90'}, 'create_delete_product': {'deleteProductId': '53cc281d-bb3d-42cd-a3ac-c7d36b87576c'}, 'create_inventory': None, 'create_test_order': {'orderId': '09e35157-d4f1-4f9e-995c-5817ab10681d'}, 'create_delete_order': {'deleteOrderId': '616341ec-7f79-4bef-86bb-0c8013747289'}, 'create_delete_inventory': None, 'create_prod_for_delete': {'prodForDeleteId': '9facaf86-5722-471f-9906-953f518849a1'}}
+[32mINFO    [0m test_api:test_api.py:226 请求: POST http://localhost:11011/auth/login | headers={'Content-Type': 'application/json'} | body={'username': 'admin', 'password': 'admin123'}
+[32mINFO    [0m test_api:test_api.py:242 响应: status=200 | body={"code": 200, "data": {"token": "75f780e7-de44-4ff0-a33a-2445d4f10f62", "userId": "1"}, "msg": "success"}

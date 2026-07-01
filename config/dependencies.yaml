@@ -1,0 +1,132 @@
+base_url: ${BASE_URL}
+
+dependencies:
+  user_login:
+    url: ${BASE_URL}/auth/login
+    method: POST
+    body:
+      username: ${TEST_USER}
+      password: ${TEST_PASS}
+    extract:
+      token: $.data.token
+      userId: $.data.userId
+  
+  # 创建测试用户 user001
+  create_test_user:
+    url: ${BASE_URL}/api/v1/users
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      username: testuser001
+      password: pass123
+      email: testuser001@demo.com
+    extract:
+      testUserId: $.data.id
+    skip_on_fail: true  # 如果用户已存在，跳过错误
+  
+  # 创建待删除用户 user_to_delete
+  create_delete_user:
+    url: ${BASE_URL}/api/v1/users
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      username: user_to_delete_test
+      password: pass123
+      email: delete@demo.com
+    extract:
+      deleteUserId: $.data.id
+    skip_on_fail: true
+  
+  # 创建测试商品 prod001
+  create_test_product:
+    url: ${BASE_URL}/api/v1/products
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      name: Test Product 001
+      price: 99.99
+      status: ACTIVE
+    extract:
+      productId: $.data.id
+    skip_on_fail: true
+  
+  # 创建待删除商品 prod_to_delete
+  create_delete_product:
+    url: ${BASE_URL}/api/v1/products
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      name: Product To Delete
+      price: 50.00
+      status: ACTIVE
+    extract:
+      deleteProductId: $.data.id
+    skip_on_fail: true
+  
+  # 为商品创建库存
+  create_inventory:
+    url: ${BASE_URL}/api/v1/inventory/inbound
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      productId: "{create_test_product.productId}"
+      quantity: 100
+    skip_on_fail: true
+  
+  # 创建测试订单 order001
+  create_test_order:
+    url: ${BASE_URL}/api/v1/orders/place
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      items:
+        - productId: "{create_test_product.productId}"
+          quantity: 2
+    extract:
+      orderId: $.data.id
+    skip_on_fail: true
+  
+  # 创建待删除订单 order_to_delete
+  create_delete_order:
+    url: ${BASE_URL}/api/v1/orders/place
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      items:
+        - productId: "{create_test_product.productId}"
+          quantity: 1
+    extract:
+      deleteOrderId: $.data.id
+    skip_on_fail: true
+
+  # 为待删除商品创建库存
+  create_delete_inventory:
+    url: ${BASE_URL}/api/v1/inventory/inbound
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      productId: "{create_delete_product.deleteProductId}"
+      quantity: 10
+    skip_on_fail: true
+
+  # 创建用于删除测试的商品（无库存）
+  create_prod_for_delete:
+    url: ${BASE_URL}/api/v1/products
+    method: POST
+    headers:
+      Authorization: "Bearer {user_login.token}"
+    body:
+      name: Product For Delete Test
+      price: 100.00
+      status: ACTIVE
+    extract:
+      prodForDeleteId: $.data.id
+    skip_on_fail: true

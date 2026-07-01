@@ -1,0 +1,2 @@
+[32mINFO    [0m test_api:test_api.py:226 请求: PUT http://localhost:11011/api/v1/orders/09e35157-d4f1-4f9e-995c-5817ab10681d/status | headers={'Content-Type': 'application/json', 'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'} | body={'status': 'INVALID'}
+[32mINFO    [0m test_api:test_api.py:242 响应: status=400 | body={"code": 400, "data": null, "msg": "status 仅支持 PAID/CANCELLED/DONE"}

@@ -1,0 +1,2 @@
+[32mINFO    [0m test_api:test_api.py:226 请求: GET http://localhost:11011/api/v1/products/88f85607-ddce-4ae8-8111-4147cffdbe90 | headers={'Content-Type': 'application/json', 'Authorization': 'Bearer 359790e6-407f-44d5-a945-197e14a51024'} | body=(无)
+[32mINFO    [0m test_api:test_api.py:242 响应: status=200 | body={"code": 200, "data": {"id": "88f85607-ddce-4ae8-8111-4147cffdbe90", "name": "Test Product 001", "price": 99.99, "status": "ACTIVE"}, "msg": "success"}
